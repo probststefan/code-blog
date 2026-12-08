@@ -1,55 +1,56 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
   <head>
     <title>{% if page.title %}{{ page.title }} – {% endif %}{{ site.name }} – {{ site.description }}</title>
     {% seo title=false %}
     {% include meta.html %}
 
-    <link rel="stylesheet" type="text/css" href="{{ site.baseurl }}/assets/style.css" />
-    <link rel="alternate" type="application/rss+xml" title="{{ site.name }} - {{ site.description }}" href="{{ site.baseurl }}/feed.xml" />
+    <link rel="stylesheet" type="text/css" href="{{ '/assets/style.css' | relative_url }}" />
+    <link rel="alternate" type="application/rss+xml" title="{{ site.name }} - {{ site.description }}" href="{{ '/feed.xml' | relative_url }}" />
     <link rel="canonical" href="{{ site.url }}{{ page.url }}" />
 
-    <meta name="theme-color" content="#000000">
-    <link rel="icon" type="image/png" sizes="32x32" href="{{ site.baseurl }}/images/favicon-32x32.png">
+    <meta name="theme-color" content="#fbfaf7" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#111214" media="(prefers-color-scheme: dark)">
+    <meta name="color-scheme" content="light dark">
+    <link rel="icon" type="image/png" sizes="32x32" href="{{ '/images/favicon-32x32.png' | relative_url }}">
     {% include analytics_head.html %}
   </head>
 
   <body>
-    <div id="bar"></div>
-    <div class="wrapper-container">
-      <div class="wrapper-masthead">
-        <div class="container">
-          <header class="masthead clearfix">
-            <a href="{{ site.baseurl }}/" class="site-avatar"><img src="{{ site.baseurl }}{{ site.avatar }}" alt="{{ site.title }}" /></a>
+    <a class="skip-link" href="#main">Skip to content</a>
 
-            <div class="site-info">
-              <h1 class="site-name"><a href="{{ site.baseurl }}/">{{ site.name }}</a></h1>
-              <p class="site-description">{{ site.description }}</p> 
-            </div>
+    <header class="site-header">
+      <div class="container site-header__inner">
+        <a href="{{ '/' | relative_url }}" class="brand" aria-label="{{ site.name }}, home">
+          <img class="brand__avatar" src="{{ site.avatar | relative_url }}" alt="" width="36" height="36" />
+          <span class="brand__name">{{ site.name }}</span>
+        </a>
 
-            <nav>
-              <a href="{{ site.baseurl }}/">Home</a>
-              <a href="{{ site.baseurl }}/about">About</a>
-              <a href="{{ site.baseurl }}/imprint">Imprint</a>
-            </nav>
-          </header>
-        </div>
+        <nav class="site-nav" aria-label="Main">
+          {% assign path = page.url %}
+          <a href="{{ '/' | relative_url }}"{% if path == '/' or page.layout == 'post' or path contains '/page' %} aria-current="page"{% endif %}>Writing</a>
+          <a href="{{ '/categories/' | relative_url }}"{% if path == '/categories/' %} aria-current="page"{% endif %}>Archive</a>
+          <a href="{{ '/about/' | relative_url }}"{% if path == '/about/' %} aria-current="page"{% endif %}>About</a>
+        </nav>
       </div>
+    </header>
 
-      <div class="wrapper-main">
-        <div id="main" role="main" class="container">
-          {{ content }}
-        </div>
-      </div>
+    <main id="main" class="container site-main">
+      {{ content }}
+    </main>
 
-      <div class="wrapper-footer">
-        <div class="container">
-          <footer class="footer">
-            {% include svg-icons.html %}
-          </footer>
+    <footer class="site-footer">
+      <div class="container site-footer__inner">
+        <div class="social">
+          {% include svg-icons.html %}
         </div>
+        <p class="site-footer__meta">
+          © {{ site.time | date: "%Y" }} {{ site.author }}
+          <span aria-hidden="true">·</span>
+          <a href="{{ '/imprint/' | relative_url }}">Imprint</a>
+        </p>
       </div>
-    </div>
+    </footer>
 
     {% include analytics.html %}
   </body>

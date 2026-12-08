@@ -2,38 +2,44 @@
 layout: default
 ---
 
-<article class="post detailed">
-  <h1>{{ page.title }}</h1>
-
-  <div>
-    <p class="author_title">{{site.author}}  ·  {{ page.date | date: "%B %e, %Y" }}</p>
-    {% if page.last_modified_at %}
-    <p class="author_title" datetime="{{ page.last_modified_at | date_to_xmlschema }}">(Updated: {{ page.last_modified_at | date: "%b %-d, %Y" }})</p>
-    {% endif %}
-    <div class="post-tags">
-      {% if post %}
-        {% assign categories = post.categories %}
-      {% else %}
-        {% assign categories = page.categories %}
+<article class="article">
+  <header class="article__header">
+    <a class="back-link" href="{{ '/' | relative_url }}">← All posts</a>
+    <h1 class="article__title">{{ page.title | markdownify | remove: '<p>' | remove: '</p>' | strip }}</h1>
+    {% assign words = content | strip_html | number_of_words %}
+    {% assign minutes = words | divided_by: 200 | at_least: 1 %}
+    <p class="article__meta">
+      <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%B %-d, %Y" }}</time>
+      <span aria-hidden="true">·</span> {{ minutes }} min read
+      {% if page.last_modified_at %}
+      <span aria-hidden="true">·</span> Updated <time datetime="{{ page.last_modified_at | date_to_xmlschema }}">{{ page.last_modified_at | date: "%b %-d, %Y" }}</time>
       {% endif %}
-      {% for category in categories %}
-        <a href="{{site.baseurl}}/categories/#{{category|slugize}}">{{category}}</a>
-        {% unless forloop.last %}&nbsp;{% endunless %}
-      {% endfor %}
-    </div>
-  </div>
-    
-  <div class="entry">
+    </p>
+    {% if page.categories.size > 0 %}
+    <p class="tags">{% for category in page.categories %}<a href="{{ '/categories/' | relative_url }}#{{ category | slugify }}">{{ category }}</a>{% endfor %}</p>
+    {% endif %}
+  </header>
+
+  <div class="prose">
     {{ content }}
   </div>
 
-  <!--<div>
-    <p><span class="share-box">Share:</span> <a href="http://twitter.com/share?text={{ page.title }}&url={{site.url}}{{page.url}}" target="_blank">Twitter</a>, <a href="https://www.facebook.com/sharer.php?u={{site.url}}{{page.url}}" target="_blank">Facebook</a></p>
-  </div>
-
-  <div class="date">
-    Written on {{ page.date | date: "%B %e, %Y" }}
-  </div>-->
-
   {% include disqus.html %}
 </article>
+
+{% if page.previous or page.next %}
+<nav class="post-nav" aria-label="More posts">
+  {% if page.previous %}
+  <a class="post-nav__item" href="{{ page.previous.url | relative_url }}">
+    <span class="post-nav__label">← Previous</span>
+    <span class="post-nav__title">{{ page.previous.title | markdownify | strip_html | strip }}</span>
+  </a>
+  {% else %}<span></span>{% endif %}
+  {% if page.next %}
+  <a class="post-nav__item post-nav__item--next" href="{{ page.next.url | relative_url }}">
+    <span class="post-nav__label">Next →</span>
+    <span class="post-nav__title">{{ page.next.title | markdownify | strip_html | strip }}</span>
+  </a>
+  {% endif %}
+</nav>
+{% endif %}

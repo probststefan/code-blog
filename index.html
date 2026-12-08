@@ -2,48 +2,53 @@
 layout: default
 ---
 
-<div class="posts">
+{% if paginator.page == 1 %}
+<section class="intro">
+  <img class="intro__avatar" src="{{ site.avatar | relative_url }}" alt="{{ site.author }}" width="96" height="96" />
+  <div>
+    <p class="eyebrow">{{ site.description }} · Cologne</p>
+    <h1 class="intro__title">Hi, I'm Stefan.</h1>
+    <p class="intro__text">
+      Freelance software developer since 2017. I build backends with Java, Kotlin and Spring Boot,
+      run them in the cloud and write down what I learn along the way.
+    </p>
+    <p class="intro__links">
+      <a class="button" href="{{ '/about/' | relative_url }}">About me</a>
+      {% if site.footer-links.linkedin %}<a class="button button--ghost" href="https://www.linkedin.com/in/{{ site.footer-links.linkedin }}">LinkedIn</a>{% endif %}
+    </p>
+  </div>
+</section>
+{% endif %}
+
+<section class="posts" aria-labelledby="posts-heading">
+  <h2 id="posts-heading" class="section-title">{% if paginator.page == 1 %}Latest writing{% else %}Writing · page {{ paginator.page }}{% endif %}</h2>
+
   {% for post in paginator.posts %}
-    <article class="post">
-      <a href="{{ site.baseurl }}{{ post.url }}">
-        <h1>{{ post.title }}</h1>
-
-        <div>
-          <p class="post_date">{{ post.date | date: "%B %e, %Y" }}</p>
-        </div>
-      </a>
-      <div class="entry">
-        {{ post.excerpt }}
+    <article class="post-card">
+      <time class="post-card__date" datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%b %-d, %Y" }}</time>
+      <div class="post-card__body">
+        <h3 class="post-card__title"><a href="{{ post.url | relative_url }}">{{ post.title | markdownify | remove: '<p>' | remove: '</p>' | strip }}</a></h3>
+        <p class="post-card__excerpt">{{ post.excerpt | strip_html | truncatewords: 38 }}</p>
+        {% if post.categories.size > 0 %}
+        <p class="tags">{% for category in post.categories %}<a href="{{ '/categories/' | relative_url }}#{{ category | slugify }}">{{ category }}</a>{% endfor %}</p>
+        {% endif %}
       </div>
-
-      <a href="{{ site.baseurl }}{{ post.url }}" class="read-more">Read More</a>
     </article>
   {% endfor %}
 
-  <!-- pagination -->
   {% if paginator.total_pages > 1 %}
-  <div class="pagination">
+  <nav class="pagination" aria-label="Pagination">
     {% if paginator.previous_page %}
-      <a href="{{ paginator.previous_page_path | prepend: site.baseurl | replace: '//', '/' }}">&laquo; Prev</a>
+      <a href="{{ paginator.previous_page_path | relative_url }}">← Newer</a>
     {% else %}
-      <span>&laquo; Prev</span>
+      <span></span>
     {% endif %}
-
-    {% for page in (1..paginator.total_pages) %}
-      {% if page == paginator.page %}
-        <span class="webjeda">{{ page }}</span>
-      {% elsif page == 1 %}
-        <a href="{{ '/' | prepend: site.baseurl | replace: '//', '/' }}">{{ page }}</a>
-      {% else %}
-        <a href="{{ site.paginate_path | prepend: site.baseurl | replace: '//', '/' | replace: ':num', page }}">{{ page }}</a>
-      {% endif %}
-    {% endfor %}
-
+    <span class="pagination__count">{{ paginator.page }} / {{ paginator.total_pages }}</span>
     {% if paginator.next_page %}
-      <a href="{{ paginator.next_page_path | prepend: site.baseurl | replace: '//', '/' }}">Next &raquo;</a>
+      <a href="{{ paginator.next_page_path | relative_url }}">Older →</a>
     {% else %}
-      <span>Next &raquo;</span>
+      <span></span>
     {% endif %}
-  </div>
+  </nav>
   {% endif %}
-</div>
+</section>

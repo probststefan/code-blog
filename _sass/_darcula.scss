@@ -1,23 +1,5 @@
-.highlight {
-    background-color: #1e1c3f;
-    padding: 7px 7px 7px 10px;
-    overflow: auto;
-    font-size: 95%;
-}
-
-code {
-    font-family:'Bitstream Vera Sans Mono','Courier', monospace;
-    color: #d8d8d8;
-}
-
-.highlighter-rouge { 
-    background-color: #FAFAFA; 
-    color: #FF554A; 
-    font-size: 16px;
-}
-
+// Dracula token colors (block background and base text are set in assets/style.scss)
 .highlight .hll { background-color: #f1fa8c }
-.highlight  { background: #282a36; color: #f8f8f2 }
 .highlight .c { color: #6272a4 } /* Comment */
 .highlight .err { color: #f8f8f2 } /* Error */
 .highlight .g { color: #f8f8f2 } /* Generic */
